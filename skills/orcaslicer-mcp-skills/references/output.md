@@ -22,6 +22,13 @@
 - One STL per object, named: rename the objects (`object_rename {"object":i,"name":"bunny_keychain"}`),
   then `project_export {"format":"stl","per_object":true,"path":"/abs/existing_dir"}` writes
   `<name>.stl` each. [ref]
+- If the user asks whether an exported part fits, confirm the units and orientation of
+  the saved STL before comparing it with the drawing. For example, a 60 × 40 × 6 mm
+  plate can still have its mounting holes 40.08 mm apart against a 40 ± 0.05 mm spec.
+  If the user already has [Mesh Repair MCP](https://github.com/alphadl/mesh-repair-mcp)
+  locally and approves access, pass that file's absolute path to `mesh_check` as
+  `input_path` and the confirmed constraints as `acceptance`. Report unmeasured features
+  as unknown. Correct a spacing mismatch in CAD and re-export. Keep the original STL.
 - Save + reopen: `project_save {"path":"/abs/p.3mf","overwrite":true}` →
   `project_open {"path":"/abs/p.3mf","discard_changes":true}`. With modified presets the load asks
   "Load project: unsaved changes": auto-answer `{"match":"unsaved changes","button":"Discard"}`. [ref]
